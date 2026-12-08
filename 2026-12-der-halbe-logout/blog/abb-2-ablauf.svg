@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 466" role="img" aria-label="Ablauf: Das BFF beendet seine Session und gibt die Logout-URL zurück. Der Browser navigiert zu Keycloak, Keycloak beendet die SSO-Session und leitet zurück." font-family="Inter, ui-sans-serif, -apple-system, 'Segoe UI', sans-serif" style="background:var(--d-bg, #f7f8f5)">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-ink, #26372e)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-accent, #355e46)"/></marker><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-warn, #a8472a)"/></marker></defs>
+<rect x="25" y="16" width="170" height="40" rx="8" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="110" y="41" font-size="14" font-weight="650" text-anchor="middle" style="fill:var(--d-ink, #26372e)">Browser</text>
+<line x1="110" y1="56" x2="110" y2="452" style="stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<rect x="315" y="16" width="170" height="40" rx="8" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="400" y="41" font-size="14" font-weight="650" text-anchor="middle" style="fill:var(--d-ink, #26372e)">EduPlanner-BFF</text>
+<line x1="400" y1="56" x2="400" y2="452" style="stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<rect x="605" y="16" width="170" height="40" rx="8" style="fill:var(--d-soft, #eaf0e7);stroke:var(--d-accent, #355e46);stroke-width:1.5"/>
+<text x="690" y="41" font-size="14" font-weight="650" text-anchor="middle" style="fill:var(--d-ink, #26372e)">Keycloak</text>
+<line x1="690" y1="56" x2="690" y2="452" style="stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<line x1="110" y1="100" x2="396" y2="100" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<text x="255.0" y="91" font-size="12.5" font-weight="500" text-anchor="middle" style="fill:var(--d-ink, #26372e)">1  POST /logout mit CSRF-Token</text>
+<rect x="275.0" y="128" width="250" height="34" rx="7" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="400" y="149.5" font-size="12.5" font-weight="500" text-anchor="middle" style="fill:var(--d-ink, #26372e)">2  Session beenden, Tokens löschen</text>
+<line x1="400" y1="200" x2="114" y2="200" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<text x="255.0" y="191" font-size="12.5" font-weight="500" text-anchor="middle" style="fill:var(--d-ink, #26372e)">3  204, X-Logout-Url</text>
+<line x1="110" y1="255" x2="686" y2="255" style="stroke:var(--d-accent, #355e46);stroke-width:1.5" marker-end="url(#g)"/>
+<text x="400.0" y="246" font-size="12.5" font-weight="600" text-anchor="middle" style="fill:var(--d-accent, #355e46)">4  GET end_session_endpoint?id_token_hint=…  (Top-Level)</text>
+<rect x="590" y="274" width="200" height="54" rx="7" style="fill:var(--d-soft, #eaf0e7);stroke:var(--d-accent, #355e46);stroke-width:1.5"/>
+<text x="690" y="296" font-size="12.5" font-weight="500" text-anchor="middle" style="fill:var(--d-accent, #355e46)">5  Adresse prüfen,</text>
+<text x="690" y="315" font-size="12.5" font-weight="500" text-anchor="middle" style="fill:var(--d-accent, #355e46)">SSO-Session beenden</text>
+<line x1="690" y1="375" x2="114" y2="375" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<text x="400.0" y="366" font-size="12.5" font-weight="500" text-anchor="middle" style="fill:var(--d-ink, #26372e)">6  302 post_logout_redirect_uri</text>
+<line x1="110" y1="425" x2="396" y2="425" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<text x="255.0" y="416" font-size="12.5" font-weight="500" text-anchor="middle" style="fill:var(--d-ink, #26372e)">7  GET /  (nicht mehr angemeldet)</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 300" role="img" aria-label="Der LogoutFilter liest die Authentication, ruft drei Gruppen von Handlern auf und gibt dieselbe Authentication an den LogoutSuccessHandler." font-family="Inter, ui-sans-serif, -apple-system, 'Segoe UI', sans-serif" style="background:var(--d-bg, #f7f8f5)">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-ink, #26372e)"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-accent, #355e46)"/></marker><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-warn, #a8472a)"/></marker></defs>
+<g transform="translate(0,24)">
+<rect x="20" y="120" width="120" height="52" rx="10" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="80" y="151" font-size="12.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" style="fill:var(--d-ink, #26372e)">POST /logout</text>
+<rect x="176" y="108" width="124" height="76" rx="10" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="238" y="138" font-size="14" font-weight="650" text-anchor="middle" style="fill:var(--d-ink, #26372e)">CsrfFilter</text>
+<text x="238" y="160" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--d-muted, #6b7570)">ohne Token: 403</text>
+<line x1="140" y1="146" x2="172" y2="146" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<rect x="336" y="40" width="290" height="222" rx="10" style="fill:var(--d-soft, #eaf0e7);stroke:var(--d-accent, #355e46);stroke-width:1.5"/>
+<text x="352" y="64" font-size="14" font-weight="700" text-anchor="start" style="fill:var(--d-accent, #355e46)">LogoutFilter</text>
+<rect x="352" y="80" width="258" height="48" rx="7" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="366" y="101" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--d-accent, #355e46)">1</text>
+<text x="384" y="101" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--d-ink, #26372e)">eigene Handler, CsrfLogoutHandler,</text>
+<text x="384" y="118" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--d-muted, #6b7570)">deleteCookies()</text>
+<rect x="352" y="138" width="258" height="48" rx="7" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="366" y="159" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--d-accent, #355e46)">2</text>
+<text x="384" y="159" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--d-ink, #26372e)">SecurityContextLogoutHandler</text>
+<text x="384" y="176" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--d-muted, #6b7570)">Session invalidieren, Kontext leeren</text>
+<line x1="481" y1="128" x2="481" y2="136" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<rect x="352" y="196" width="258" height="48" rx="7" style="fill:var(--d-card, #ffffff);stroke:var(--d-line, #b9c6b5);stroke-width:1.5"/>
+<text x="366" y="217" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--d-accent, #355e46)">3</text>
+<text x="384" y="217" font-size="12" font-weight="600" text-anchor="start" style="fill:var(--d-ink, #26372e)">LogoutSuccessEventPublishing-</text>
+<text x="384" y="234" font-size="12" font-weight="400" text-anchor="start" style="fill:var(--d-muted, #6b7570)">LogoutHandler: Event veröffentlichen</text>
+<line x1="481" y1="186" x2="481" y2="194" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<line x1="300" y1="146" x2="332" y2="146" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<rect x="662" y="108" width="128" height="76" rx="10" style="fill:var(--d-soft, #eaf0e7);stroke:var(--d-accent, #355e46);stroke-width:1.5"/>
+<text x="726" y="136" font-size="13" font-weight="650" text-anchor="middle" style="fill:var(--d-ink, #26372e)">LogoutSuccess-</text>
+<text x="726" y="153" font-size="13" font-weight="650" text-anchor="middle" style="fill:var(--d-ink, #26372e)">Handler</text>
+<text x="726" y="172" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--d-muted, #6b7570)">Keycloak-URL</text>
+<line x1="626" y1="246" x2="700" y2="246" style="stroke:var(--d-ink, #26372e);stroke-width:1.5"/>
+<line x1="700" y1="246" x2="700" y2="188" style="stroke:var(--d-ink, #26372e);stroke-width:1.5" marker-end="url(#a)"/>
+<path d="M 400 40 C 400 6, 726 6, 726 104" style="fill:none;stroke:var(--d-accent, #355e46);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#g)"/>
+</g>
+<text x="563" y="17" font-size="12.5" font-weight="650" text-anchor="middle" style="fill:var(--d-accent, #355e46)">Authentication, vor den Handlern gelesen</text>
+</svg>
