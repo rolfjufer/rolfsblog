@@ -4,28 +4,40 @@
 
 ![Ein Mann sitzt am Schulungs-PC und schaut irritiert auf den Bildschirm. Die Anwendung zeigt ihn als angemeldet, aber mit dem Profil von Alice.](abb-0-titel.jpg)
 
-Freitag, 16.45 Uhr, Schulungsraum 3. Die PCs in diesem Raum gehören niemandem persönlich. Jede
-Person, welche einen Kurs besucht, setzt sich an einen freien PC.
+Freitag, 16.30 Uhr, in einem Weiterbildungszentrum. Alice besucht hier einen Kurs in
+Projektmanagement. Im Kurs arbeiten alle Teilnehmenden an den PCs im Schulungsraum 3. Diese PCs
+gehören niemandem persönlich. Jeder Kurs, welcher in diesem Raum stattfindet, benutzt dieselben
+PCs.
 
-Alice schaut an einem dieser PCs ihre Kursnoten an. Danach klickt sie auf «Abmelden», sieht die
-Startseite und geht nach Hause. Den Browser lässt sie offen. Zehn Minuten später setzt sich Bob an
-denselben PC. Er öffnet die Kursverwaltung im selben Browser und klickt auf «Anmelden». Ohne
-Passwortabfrage ist er angemeldet, und zwar als Alice.
+Der Kurs endet heute mit einer Schlussprüfung. Die Teilnehmenden beantworten Multiple-Choice-Fragen
+am PC. Eine Viertelstunde danach sind die Noten verfügbar. Alle können ihre Note in der Kursverwaltung
+des Zentrums abrufen.
 
-Was ist passiert? Zuvor hatte Alice in der Kursverwaltung auf «Anmelden» geklickt. Die
-Kursverwaltung prüft das Passwort nicht selbst. Sie leitete den Browser zu Keycloak weiter, und Alice
-gab dort ihr Passwort ein. Keycloak startete eine eigene Session für Alice und setzte dafür ein
-Cookie im Browser. Danach schickte Keycloak den Browser zurück, und die Kursverwaltung startete ihre
-Session.
+Alice will ihre Note vor dem Heimweg sehen. Sie öffnet im Browser die Kursverwaltung und klickt auf
+«Anmelden». Der Browser zeigt die Login-Seite von Keycloak, und Alice gibt ihr Passwort ein. Sie
+hat die Prüfung bestanden. Zufrieden klickt sie auf «Abmelden», sieht die Startseite und geht nach
+Hause. Den Browser lässt sie offen.
+
+16.45 Uhr. Im selben Raum beginnt ein Abendkurs. Bob setzt sich an den PC von Alice und will vor
+dem Kurs seinen Stundenplan prüfen. Im selben Browser klickt er auf «Anmelden» und wartet auf die
+Login-Seite. Diese erscheint nicht. Stattdessen zeigt die Kursverwaltung oben rechts den Namen
+«Alice» und darunter ihre Prüfungsnote. Bob hat kein Passwort eingegeben und ist trotzdem
+angemeldet, und zwar als Alice.
+
+Am Montag meldet Bob den Vorfall. Die Ursache für dieses ungewollte Verhalten ist schwer zu finden.
+Das Entwicklungsteam prüft den Logout-Knopf, und dieser beendet die Session der Kursverwaltung wie
+geplant. Nach dem Klick auf «Abmelden» erscheint die Startseite. Nichts zeigt auf ein Problem hin.
+
+Was ist passiert? Beim Login hatte die Kursverwaltung das Passwort nicht selbst geprüft. Sie
+leitete den Browser zu Keycloak weiter, und Alice gab dort ihr Passwort ein. Keycloak startete eine
+eigene Session für Alice und setzte dafür ein Cookie im Browser. Danach schickte Keycloak den
+Browser zurück, und die Kursverwaltung startete ihre Session.
 
 Nach dem Login gab es also zwei Sessions: eine in der Kursverwaltung und eine bei Keycloak. Der
 Logout-Knopf hat funktioniert, aber nur zur Hälfte. Die Kursverwaltung hat ihre Session beendet.
 Die Session bei Keycloak blieb gültig, und ihr Cookie lag noch im Browser des PCs. Bobs Klick
 führte den Browser zu Keycloak, und der Browser sendete dieses Cookie mit. Für Keycloak war das
 deshalb eine normale Anmeldung von Alice ohne Passwort, wie bei Single Sign-on üblich.
-
-Die Ursache für dieses ungewollte Verhalten ist schwer zu finden. Nach dem Klick auf «Abmelden»
-sieht Alice die Startseite, und nichts zeigt auf die gültige Session bei Keycloak hin.
 
 Dieser Beitrag behandelt das Logout als Sicherheitsschritt. Eine Person verlässt einen Rechner,
 welchen auch andere Personen benutzen, etwa im Schulungsraum, am Schalter oder im Spital. Nach dem
