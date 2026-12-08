@@ -4,19 +4,31 @@
 
 ![Ein Mann sitzt am Schulungs-PC und schaut irritiert auf den Bildschirm. Die Anwendung zeigt ihn als angemeldet, aber mit dem Profil von Alice.](abb-0-titel.jpg)
 
-Freitag, 16.45 Uhr, Schulungsraum 3. Alice schaut am Schulungs-PC ihre Kursnoten an. Danach klickt
-sie auf «Abmelden», sieht die Startseite und geht nach Hause. Zehn Minuten später setzt sich Bob an
-denselben Rechner. Er öffnet die Kursverwaltung und klickt auf «Anmelden». Ohne Passwortabfrage ist
-er angemeldet, und zwar als Alice.
+Freitag, 16.45 Uhr, Schulungsraum 3. Die PCs in diesem Raum gehören niemandem persönlich. Jede
+Person, welche einen Kurs besucht, setzt sich an einen freien PC.
 
-Der Logout-Knopf hat funktioniert. Die Anwendung hat ihre Session beendet. Die Anmeldung fand aber
-nicht in der Anwendung statt, sondern bei Keycloak. Dort hatte Alice noch eine gültige Session. Für
-Keycloak war Bobs Klick deshalb eine normale Anmeldung ohne Passwort, wie bei Single Sign-on üblich.
+Alice schaut an einem dieser PCs ihre Kursnoten an. Danach klickt sie auf «Abmelden», sieht die
+Startseite und geht nach Hause. Den Browser lässt sie offen. Zehn Minuten später setzt sich Bob an
+denselben PC. Er öffnet die Kursverwaltung im selben Browser und klickt auf «Anmelden». Ohne
+Passwortabfrage ist er angemeldet, und zwar als Alice.
+
+Der Logout-Knopf hat funktioniert. Die Kursverwaltung hat ihre Session beendet. Alice hatte sich
+aber nicht in der Kursverwaltung angemeldet, sondern bei Keycloak. Dort hatte sie noch eine gültige
+Session.
+
+Auch das passende Cookie von Keycloak lag noch im Browser des PCs. Bobs Klick führte den
+Browser zu Keycloak, und der Browser sendete dieses Cookie mit. Für Keycloak war das deshalb eine
+normale Anmeldung von Alice ohne Passwort, wie bei Single Sign-on üblich.
 
 Dieser Fehler ist schwer zu finden, weil im Browser alles korrekt aussieht.
 
-Zurzeit schreibe ich das Buch *Spring Security in der Praxis*. Zwei seiner Kapitel behandeln das
-Logout. Dieser Beitrag fasst sie zusammen und beantwortet vier Fragen:
+Dieser Beitrag behandelt das Logout als Sicherheitsschritt. Eine Person verlässt einen Rechner,
+welchen auch andere Personen benutzen, etwa im Schulungsraum, am Schalter oder im Spital. Nach dem
+Logout darf niemand mehr mit ihrer Anmeldung arbeiten. Ein lokales Logout aus einer einzelnen
+Anwendung auf dem eigenen Gerät ist ein anderer Fall und nicht das Thema dieses Beitrags.
+
+Wie ein Logout diese Falle vermeidet, zeige ich in zwei Kapiteln meines Buchs *Spring Security in
+der Praxis*. Dieser Beitrag fasst sie in vier Fragen zusammen:
 
 1. Was muss ein Logout beenden?
 2. Wie konfigurierst du das in Spring Security 7?
@@ -76,8 +88,13 @@ nennt ihn *RP-Initiated Logout*. RP steht für Relying Party, also die Anwendung
 Login von Keycloak verlässt.
 
 Das RP-initiierte Logout beendet die SSO-Session für alle Anwendungen, bei welchen sich Alice über
-Keycloak angemeldet hat. Das ist gewollt, überrascht aber manche. Unterstützt eine andere Anwendung
-Back-Channel-Logout, endet ihre Session sofort. Sonst läuft sie weiter, bis sie abläuft.
+Keycloak angemeldet hat. Das überrascht manche. Aus Sicht der Sicherheit ist ein vollständiges
+Logout über alle Anwendungen aber das gewünschte Standardverhalten. Wer sich an einem geteilten
+Rechner abmeldet, will ihn ohne aktive Anmeldung verlassen. Bleibt eine Anwendung angemeldet, kann die nächste Person
+dort als Alice weiterarbeiten.
+
+Unterstützt eine andere Anwendung Back-Channel-Logout, endet ihre Session sofort. Sonst läuft sie
+weiter, bis sie abläuft.
 
 Das Access Token beim Notendienst beendet kein Logout. Der Notendienst erfährt vom Logout nichts.
 Für ihn gilt das Token bis zu seinem Ablauf, im Standard von Keycloak höchstens fünf Minuten. Eine
@@ -100,17 +117,17 @@ Das BFF antwortet deshalb mit `204` und gibt die Adresse im Header `X-Logout-Url
 Frontend navigiert dann selbst dorthin.
 
 In der Admin-Konsole von Keycloak ist der Unterschied sichtbar. Vor Schritt 4 zeigt die Seite
-«Sessions» die SSO-Session von `trainer1` für den Client `eduplanner-bff`. Genau diese Session
+«Sessions» die SSO-Session von `alice` für den Client `eduplanner-bff`. Genau diese Session
 bleibt nach einem halben Logout bestehen:
 
-![Keycloak-Admin-Konsole, Realm EduPlanner, Seite Sessions: eine Session von trainer1 für den Client eduplanner-bff. Diese SSO-Session übersteht ein Logout, welches nur das BFF beendet.](abb-2a-keycloak-vorher.png)
+![Keycloak-Admin-Konsole, Realm eduplanner, Seite Sessions: eine Session von alice für den Client eduplanner-bff. Diese SSO-Session übersteht ein Logout, welches nur das BFF beendet.](abb-2a-keycloak-vorher.png)
 
 Nach dem RP-initiierten Logout ist sie weg:
 
 ![Dieselbe Seite nach dem RP-initiierten Logout: No sessions.](abb-2b-keycloak-nachher.png)
 
-Die Aufnahmen stammen aus Keycloak 26.8.2 mit dem Realm von EduPlanner. Das Skript
-`keycloak-sessions.js` im Ordner dieses Beitrags erzeugt sie erneut.
+Die Aufnahmen stammen aus Keycloak 26.8.2 mit dem Realm aus dem Code zu diesem Beitrag. Das Skript
+`keycloak-sessions.js` im Ordner `blog` erzeugt sie erneut.
 
 ## Die Konfiguration in Spring Security 7
 

@@ -10,19 +10,15 @@ python3 vorschau.py . vorschau.html        # Vorschau-Seite mit eingebetteten SV
 ```
 
 Die beiden Screenshots der Keycloak-Admin-Konsole (`abb-2a-*`, `abb-2b-*`) erzeugt
-`keycloak-sessions.js` mit Playwright und dem installierten Chrome. Es braucht einen eigenen
-Keycloak 26.8.2 mit dem Realm von EduPlanner auf Port 8181. Das Skript registriert dort für
-`eduplanner-bff` eine unbenutzte Rückkehradresse, damit kein Aufruf eine laufende Anwendung
-erreicht.
+`keycloak-sessions.js` mit Playwright und dem installierten Chrome. Das Skript braucht den Keycloak
+aus `../compose.yaml`. Es meldet `alice` an und registriert dafür eine unbenutzte Rückkehradresse.
+So erreicht kein Aufruf eine laufende Anwendung. Die Registrierung gilt nur bis
+`docker compose down`.
 
 ```sh
-K=~/IdeaProjects/spring-security-praxis/eduplanner/keycloak
-docker run -d --name blog-keycloak -p 127.0.0.1:8181:8080 \
-  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
-  -v $K/eduplanner-realm.json:/opt/keycloak/data/import/eduplanner-realm.json:ro \
-  -v $K/themes/eduplanner:/opt/keycloak/themes/eduplanner:ro \
-  quay.io/keycloak/keycloak:26.8.2 start-dev --import-realm
+cd 2026-12-der-halbe-logout
+docker compose up -d                       # etwa 30 Sekunden warten
 npm i --prefix /tmp/pw playwright-core
-NODE_PATH=/tmp/pw/node_modules node keycloak-sessions.js /tmp/shots
-docker rm -f blog-keycloak
+NODE_PATH=/tmp/pw/node_modules node blog/keycloak-sessions.js blog
+docker compose down
 ```

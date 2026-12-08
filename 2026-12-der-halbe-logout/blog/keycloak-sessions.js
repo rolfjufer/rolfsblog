@@ -1,15 +1,17 @@
-// Screenshots of Keycloak's admin console: the SSO session of trainer1 before and after the
-// RP-initiated logout. Usage: node kc-sessions.js <output dir>
+// Screenshots of Keycloak's admin console: the SSO session of alice before and after the
+// RP-initiated logout. Needs the Keycloak of ../compose.yaml on port 8080.
+// Usage: node keycloak-sessions.js <output dir>
 const { chromium } = require('playwright-core');
 const crypto = require('node:crypto');
 
-const KC = 'http://localhost:8181';
+const KC = 'http://localhost:8080';
 const REALM = KC + '/realms/eduplanner';
 const APP = 'http://127.0.0.1:65530'; // nothing listens here: no request reaches a real app
 const REDIRECT = APP + '/login/oauth2/code/keycloak';
 
 async function registerTestRedirect() {
-  // Only in this throwaway Keycloak: allow the unused address as redirect and logout target.
+  // Only in this Keycloak, until docker compose down: allow the unused address as redirect and
+  // logout target.
   const admin = await (await fetch(KC + '/realms/master/protocol/openid-connect/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'password', client_id: 'admin-cli', username: 'admin', password: 'admin' }),
@@ -43,8 +45,8 @@ const CLIP = { x: 0, y: 29, width: 1200, height: 400 }; // below the banner abou
     client_id: 'eduplanner-bff', response_type: 'code', scope: 'openid', redirect_uri: REDIRECT,
     code_challenge: challenge, code_challenge_method: 'S256', state: 's', nonce: 'n',
   }));
-  await page.fill('#username', 'trainer1');
-  await page.fill('#password', 'trainer123');
+  await page.fill('#username', 'alice');
+  await page.fill('#password', 'alice');
   await Promise.all([page.waitForRequest((r) => r.url().startsWith(APP)), page.click('#kc-login')]);
 
   const tokens = await (await fetch(REALM + '/protocol/openid-connect/token', {
@@ -64,9 +66,9 @@ const CLIP = { x: 0, y: 29, width: 1200, height: 400 }; // below the banner abou
   await console_.fill('#username', 'admin');
   await console_.fill('#password', 'admin');
   await console_.click('[type=submit]');
-  await console_.getByText('trainer1').first().waitFor();
+  await console_.getByText('alice').first().waitFor();
   await console_.waitForTimeout(1500);
-  await console_.screenshot({ path: OUT + '/kc-vorher.png', clip: CLIP });
+  await console_.screenshot({ path: OUT + '/abb-2a-keycloak-vorher.png', clip: CLIP });
 
   // RP-initiated logout as a top-level navigation, with id_token_hint.
   const logout = REALM + '/protocol/openid-connect/logout?' + new URLSearchParams({
@@ -78,8 +80,8 @@ const CLIP = { x: 0, y: 29, width: 1200, height: 400 }; // below the banner abou
 
   await console_.reload({ waitUntil: 'networkidle' });
   await console_.getByRole('heading', { name: 'No sessions' }).waitFor();
-  await console_.getByText('trainer1').waitFor({ state: 'detached' });
+  await console_.getByText('alice').waitFor({ state: 'detached' });
   await console_.waitForTimeout(1500);
-  await console_.screenshot({ path: OUT + '/kc-nachher.png', clip: CLIP });
+  await console_.screenshot({ path: OUT + '/abb-2b-keycloak-nachher.png', clip: CLIP });
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });
