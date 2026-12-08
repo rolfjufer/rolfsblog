@@ -24,7 +24,8 @@ Die Session bei Keycloak blieb gültig, und ihr Cookie lag noch im Browser des P
 führte den Browser zu Keycloak, und der Browser sendete dieses Cookie mit. Für Keycloak war das
 deshalb eine normale Anmeldung von Alice ohne Passwort, wie bei Single Sign-on üblich.
 
-Dieser Fehler ist schwer zu finden, weil im Browser alles korrekt aussieht.
+Die Ursache für dieses ungewollte Verhalten ist schwer zu finden. Nach dem Klick auf «Abmelden»
+sieht Alice die Startseite, und nichts zeigt auf die gültige Session bei Keycloak hin.
 
 Dieser Beitrag behandelt das Logout als Sicherheitsschritt. Eine Person verlässt einen Rechner,
 welchen auch andere Personen benutzen, etwa im Schulungsraum, am Schalter oder im Spital. Nach dem
