@@ -8,6 +8,8 @@ Die Anwendung ist ein Backend for Frontend (BFF) mit Spring Boot und Keycloak. D
 Tokens auf dem Server. Das Frontend sieht nur das Session-Cookie `JSESSIONID` und das Cookie
 `XSRF-TOKEN`. Der Logout beendet die BFF-Session und die SSO-Session bei Keycloak.
 
+Der Text des Beitrags, die Abbildungen und die Vorschau liegen im Ordner [`blog/`](blog/).
+
 ## Voraussetzungen
 
 - JDK 25
