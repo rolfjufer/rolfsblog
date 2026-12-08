@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: der-halbe-logout
+
+server:
+  port: 8081
+
+# The client registration is written out in KeycloakRegistration, not as properties:
+# the application starts without Keycloak, so issuer-uri discovery cannot fill in
+# the end_session_endpoint.
+keycloak:
+  realm: http://localhost:8080/realms/eduplanner
+
+# Falle 4: after this time, the application asks for a new login at Keycloak.
+logout-demo:
+  max-login-age: 5m
+
+logging:
+  level:
+    # DEBUG shows every step of the security filters, including the LogoutFilter.
+    org.springframework.security: INFO

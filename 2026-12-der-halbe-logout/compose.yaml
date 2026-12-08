@@ -1,0 +1,20 @@
+# Keycloak for the demo, in development mode, with the realm from ./keycloak/import.
+#
+#   docker compose up -d
+#   Admin console: http://localhost:8080/admin   (admin / admin)
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: halber-logout-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      # Only reachable from this computer.
+      - "127.0.0.1:8080:8080"
+    # Back-channel logout: Keycloak calls the application on the host.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import:ro

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Der halbe Logout</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+    button, a.button { font: inherit; padding: .4rem 1rem; border: 1px solid #2f5d4a; border-radius: .3rem;
+      background: #2f5d4a; color: #fff; text-decoration: none; cursor: pointer; }
+    button.secondary { background: #fff; color: #2f5d4a; }
+    #error { color: #a33b2b; }
+    code { background: #f1f1ee; padding: 0 .2rem; }
+  </style>
+</head>
+<body>
+  <!-- Stands in for the Angular or React app: it only ever sees the cookies JSESSIONID and XSRF-TOKEN. -->
+  <h1>Kursverwaltung</h1>
+  <p id="user">Lade ...</p>
+  <p><a id="login" class="button" href="/oauth2/authorization/keycloak" hidden>Anmelden</a></p>
+  <p>
+    <button id="logout" hidden>Abmelden</button>
+    <button id="half-logout" class="secondary" hidden>Halber Logout (nur BFF)</button>
+  </p>
+  <p id="error" role="alert"></p>
+  <p>Der halbe Logout beendet nur die BFF-Session. Das Cookie <code>KEYCLOAK_IDENTITY</code> bleibt im
+    Browser, und der nächste Klick auf «Anmelden» kommt ohne Passwort aus.</p>
+
+  <script>
+    function xsrfToken() {
+      const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
+      return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    function showError(message) {
+      document.getElementById('error').textContent = message;
+    }
+
+    fetch('/api/me').then(async response => {
+      if (response.status === 401) {
+        document.getElementById('user').textContent = 'Nicht angemeldet.';
+        document.getElementById('login').hidden = false;
+        return;
+      }
+      const user = await response.json();
+      document.getElementById('user').textContent = `Angemeldet als ${user.name} (${user.email}).`;
+      document.getElementById('logout').hidden = false;
+      document.getElementById('half-logout').hidden = false;
+      await fetch('/api/csrf');
+    });
+
+    async function logoutAtTheBff() {
+      return fetch('/logout', { method: 'POST', headers: { 'X-XSRF-TOKEN': xsrfToken() } });
+    }
+
+    // The complete logout, as shown in the blog post.
+    document.getElementById('logout').addEventListener('click', async () => {
+      const response = await logoutAtTheBff();
+      const url = response.headers.get('X-Logout-Url');
+      if (!response.ok || !url) {
+        // A silent fallback to "/" would leave the SSO session alive.
+        showError('Abmelden fehlgeschlagen. Bitte erneut versuchen.');
+        return;
+      }
+      // Top-level navigation: the browser sends Keycloak's cookies along.
+      window.location.href = url;
+    });
+
+    // For the demo only: ignores X-Logout-Url, as many applications do.
+    document.getElementById('half-logout').addEventListener('click', async () => {
+      await logoutAtTheBff();
+      window.location.href = '/';
+    });
+  </script>
+</body>
+</html>
