@@ -12,13 +12,17 @@ Startseite und geht nach Hause. Den Browser lässt sie offen. Zehn Minuten spät
 denselben PC. Er öffnet die Kursverwaltung im selben Browser und klickt auf «Anmelden». Ohne
 Passwortabfrage ist er angemeldet, und zwar als Alice.
 
-Der Logout-Knopf hat funktioniert. Die Kursverwaltung hat ihre Session beendet. Alice hatte sich
-aber nicht in der Kursverwaltung angemeldet, sondern bei Keycloak. Dort hatte sie noch eine gültige
+Was ist passiert? Zuvor hatte Alice in der Kursverwaltung auf «Anmelden» geklickt. Die
+Kursverwaltung prüft das Passwort nicht selbst. Sie leitete den Browser zu Keycloak weiter, und Alice
+gab dort ihr Passwort ein. Keycloak startete eine eigene Session für Alice und setzte dafür ein
+Cookie im Browser. Danach schickte Keycloak den Browser zurück, und die Kursverwaltung startete ihre
 Session.
 
-Auch das passende Cookie von Keycloak lag noch im Browser des PCs. Bobs Klick führte den
-Browser zu Keycloak, und der Browser sendete dieses Cookie mit. Für Keycloak war das deshalb eine
-normale Anmeldung von Alice ohne Passwort, wie bei Single Sign-on üblich.
+Nach dem Login gab es also zwei Sessions: eine in der Kursverwaltung und eine bei Keycloak. Der
+Logout-Knopf hat funktioniert, aber nur zur Hälfte. Die Kursverwaltung hat ihre Session beendet.
+Die Session bei Keycloak blieb gültig, und ihr Cookie lag noch im Browser des PCs. Bobs Klick
+führte den Browser zu Keycloak, und der Browser sendete dieses Cookie mit. Für Keycloak war das
+deshalb eine normale Anmeldung von Alice ohne Passwort, wie bei Single Sign-on üblich.
 
 Dieser Fehler ist schwer zu finden, weil im Browser alles korrekt aussieht.
 
