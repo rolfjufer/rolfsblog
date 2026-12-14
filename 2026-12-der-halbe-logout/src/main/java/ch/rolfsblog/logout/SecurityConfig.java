@@ -27,7 +27,7 @@ import org.springframework.security.web.session.HttpSessionEventPublisher;
 class SecurityConfig {
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, ClientRegistrationRepository registrations,
+    SecurityFilterChain securityFilterChain(HttpSecurity http, ClientRegistrationRepository registrations,
             OAuth2AuthorizedClientRepository authorizedClients,
             @Value("${logout-demo.max-login-age:5m}") Duration maxLoginAge,
             @Value("${app.public-base-url}") String publicBaseUrl) throws Exception {

@@ -81,7 +81,7 @@ Keycloak ruft das BFF auf und beendet so die BFF-Session. Lade danach die Seite 
 ## Unterschiede zum Beitrag
 
 Der Beitrag zeigt Ausschnitte aus der Kursverwaltung EduPlanner. Dieses Projekt ist kleiner und
-weicht in drei Punkten ab:
+weicht in vier Punkten ab:
 
 - **Session-Speicher:** EduPlanner speichert die Sessions mit Spring Session in einer Datenbank.
   Das Cookie heisst dort `SESSION`. Dieses Projekt verwendet die `HttpSession` von Tomcat mit dem
@@ -91,6 +91,9 @@ weicht in drei Punkten ab:
   Instanzen gehört sie in einen gemeinsamen Speicher.
 - **Tokens:** Spring Boot hält die Tokens in einer Map im Speicher. Der eigene Logout-Handler in
   `SecurityConfig` entfernt sie.
+- **Rückkehradressen:** EduPlanner registriert bei Keycloak `http://localhost:8080/` und
+  `http://localhost:4200/`. Dieses Projekt läuft auf Port 8081 und registriert nur
+  `http://localhost:8081/`. Den Wert liest `KeycloakLogout` aus `app.public-base-url`.
 
 ## Endpunkte
 
