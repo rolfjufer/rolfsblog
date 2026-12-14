@@ -39,7 +39,7 @@ class LogoutTest {
     private static final String END_SESSION = KeycloakRegistration.REALM + "/protocol/openid-connect/logout?";
 
     /** The value of {@code app.public-base-url} in {@code application.yml}. */
-    private static final String PUBLIC_BASE_URL = "http://localhost:8081";
+    private static final String PUBLIC_BASE_URL = "http://localhost:8091";
 
     @Autowired
     MockMvc mockMvc;

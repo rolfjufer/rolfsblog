@@ -11,12 +11,12 @@
       "secret": "eduplanner-bff-secret",
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
-      "redirectUris": ["http://localhost:8081/login/oauth2/code/keycloak"],
-      "webOrigins": ["http://localhost:8081"],
+      "redirectUris": ["http://localhost:8091/login/oauth2/code/keycloak"],
+      "webOrigins": ["http://localhost:8091"],
       "frontchannelLogout": false,
       "attributes": {
-        "post.logout.redirect.uris": "http://localhost:8081/",
-        "backchannel.logout.url": "http://host.docker.internal:8081/logout/connect/back-channel/keycloak",
+        "post.logout.redirect.uris": "http://localhost:8091/",
+        "backchannel.logout.url": "http://host.docker.internal:8091/logout/connect/back-channel/keycloak",
         "backchannel.logout.session.required": "true"
       }
     }

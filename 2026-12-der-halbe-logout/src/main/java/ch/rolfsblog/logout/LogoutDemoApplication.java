@@ -14,7 +14,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class LogoutDemoApplication {
 
     /**
-     * Starts the application on port 8081.
+     * Starts the application on port 8091.
      *
      * @param args command line arguments
      */

@@ -140,8 +140,8 @@ class KeycloakLogoutIT {
         String realm;
         try {
             realm = Files.readString(Path.of("keycloak/import/realm-eduplanner.json"))
-                    .replace("http://localhost:8081", APP)
-                    .replace("http://host.docker.internal:8081", "http://host.testcontainers.internal:" + PORT);
+                    .replace("http://localhost:8091", APP)
+                    .replace("http://host.docker.internal:8091", "http://host.testcontainers.internal:" + PORT);
         } catch (IOException ex) {
             throw new UncheckedIOException(ex);
         }

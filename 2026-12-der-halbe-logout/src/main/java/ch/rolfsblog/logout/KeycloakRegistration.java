@@ -23,7 +23,7 @@ import org.springframework.security.oauth2.core.AuthorizationGrantType;
 class KeycloakRegistration {
 
     /** The realm of the demo, as {@code compose.yaml} starts it. */
-    static final String REALM = "http://localhost:8080/realms/eduplanner";
+    static final String REALM = "http://localhost:8090/realms/eduplanner";
 
     /** The client in the realm export {@code keycloak/import/realm-eduplanner.json}. */
     static final String CLIENT_ID = "eduplanner-bff";

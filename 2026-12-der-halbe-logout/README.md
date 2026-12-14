@@ -39,8 +39,8 @@ docker compose up -d
 mvn spring-boot:run
 ```
 
-Danach <http://localhost:8081> öffnen. Die Admin-Konsole von Keycloak liegt unter
-<http://localhost:8080/admin> (`admin` / `admin`).
+Danach <http://localhost:8091> öffnen. Die Admin-Konsole von Keycloak liegt unter
+<http://localhost:8090/admin> (`admin` / `admin`).
 
 | Benutzer | Passwort |
 | --- | --- |
@@ -92,8 +92,8 @@ weicht in vier Punkten ab:
 - **Tokens:** Spring Boot hält die Tokens in einer Map im Speicher. Der eigene Logout-Handler in
   `SecurityConfig` entfernt sie.
 - **Rückkehradressen:** EduPlanner registriert bei Keycloak `http://localhost:8080/` und
-  `http://localhost:4200/`. Dieses Projekt läuft auf Port 8081 und registriert nur
-  `http://localhost:8081/`. Den Wert liest `KeycloakLogout` aus `app.public-base-url`.
+  `http://localhost:4200/`. Dieses Projekt läuft auf Port 8091 und registriert nur
+  `http://localhost:8091/`. Den Wert liest `KeycloakLogout` aus `app.public-base-url`.
 
 ## Endpunkte
 

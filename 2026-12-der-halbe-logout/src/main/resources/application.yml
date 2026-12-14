@@ -3,20 +3,20 @@ spring:
     name: der-halbe-logout
 
 server:
-  port: 8081
+  port: 8091
 
 # The client registration is written out in KeycloakRegistration, not as properties:
 # the application starts without Keycloak, so issuer-uri discovery cannot fill in
 # the end_session_endpoint.
 keycloak:
-  realm: http://localhost:8080/realms/eduplanner
+  realm: http://localhost:8090/realms/eduplanner
 
 # The return address after the logout at Keycloak. It must match the public address of the
 # application, without a trailing "/". Keycloak must list it with "/" as a valid post logout
 # redirect URI (keycloak/import/realm-eduplanner.json). Behind a reverse proxy, set the
 # public address here, for example with APP_PUBLIC_BASE_URL=https://kurse.example.com.
 app:
-  public-base-url: http://localhost:8081
+  public-base-url: http://localhost:8091
 
 # Falle 4: after this time, the application asks for a new login at Keycloak.
 logout-demo:

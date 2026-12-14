@@ -45,7 +45,7 @@ class LogoutWithoutSessionTest {
                 .isEqualTo(204);
         assertThat(response.headers().firstValue(KeycloakLogout.HEADER).orElseThrow())
                 .startsWith(KeycloakRegistration.REALM + "/protocol/openid-connect/logout?")
-                .contains("client_id=" + KeycloakRegistration.CLIENT_ID, "post_logout_redirect_uri=http://localhost:8081/")
+                .contains("client_id=" + KeycloakRegistration.CLIENT_ID, "post_logout_redirect_uri=http://localhost:8091/")
                 .doesNotContain("id_token_hint");
     }
 }
