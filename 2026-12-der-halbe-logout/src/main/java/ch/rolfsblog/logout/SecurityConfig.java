@@ -15,6 +15,7 @@ import org.springframework.security.oauth2.client.registration.ClientRegistratio
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizedClientRepository;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.savedrequest.NullRequestCache;
 import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
@@ -43,6 +44,9 @@ class SecurityConfig {
                 .exceptionHandling(exceptions -> exceptions.defaultAuthenticationEntryPointFor(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
                         PathPatternRequestMatcher.withDefaults().matcher("/api/**")))
+                // The front end's fetch('/api/me') before the login must not become the target after
+                // the login: the browser would show JSON instead of the page. Login always ends on "/".
+                .requestCache(cache -> cache.requestCache(new NullRequestCache()))
                 // Trap 4: this filter answers 401 after the maximum login age, but not for POST /logout.
                 .addFilterAfter(new LoginAgeFilter(maxLoginAge), SecurityContextHolderFilter.class)
                 .logout(logout -> logout

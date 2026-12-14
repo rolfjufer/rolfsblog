@@ -50,7 +50,10 @@ class KeycloakLogoutIT {
     @Test
     void theHalfLogoutLetsBobInAsAlice() throws Exception {
         Browser browser = new Browser();
-        browser.login(LOGIN, "alice", "alice");
+        // The page calls fetch('/api/me') before the login. The login must still end on the page.
+        assertThat(browser.get(APP + "/api/me").statusCode()).as("before the login").isEqualTo(401);
+        assertThat(browser.login(LOGIN, "alice", "alice").uri().toString())
+                .as("the page after the login, not the JSON of /api/me").isEqualTo(APP + "/");
         browser.get(APP + "/api/csrf");
         assertThat(browser.cookiesFor(keycloakUrl())).as("Keycloak's cookies").containsKey("KEYCLOAK_IDENTITY");
 

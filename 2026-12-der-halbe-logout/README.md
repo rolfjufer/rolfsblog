@@ -49,11 +49,21 @@ Danach <http://localhost:8091> öffnen. Die Admin-Konsole von Keycloak liegt unt
 
 ## Die Geschichte nachspielen
 
-1. Klicke auf «Anmelden» und melde dich als `alice` an.
+Öffne <http://localhost:8091> in einem privaten Browserfenster. Die Seite zeigt «Nicht angemeldet»
+und den Knopf «Anmelden».
+
+1. Klicke auf «Anmelden» und melde dich als `alice` an. Die Seite zeigt «Angemeldet als alice».
 2. Klicke auf «Halber Logout (nur BFF)». Die Seite zeigt «Nicht angemeldet».
-3. Klicke wieder auf «Anmelden». Keycloak fragt kein Passwort ab, und du bist wieder Alice.
-4. Klicke jetzt auf «Abmelden». Der Browser navigiert zu Keycloak und kommt sofort zurück.
-5. Klicke wieder auf «Anmelden». Jetzt fragt Keycloak das Passwort ab.
+3. Klicke wieder auf «Anmelden». Keycloak fragt kein Passwort ab. Die Seite zeigt sofort
+   «Angemeldet als alice».
+4. Klicke jetzt auf «Abmelden». Der Browser navigiert zu Keycloak und kommt sofort zurück. Die
+   Seite zeigt «Nicht angemeldet».
+5. Klicke wieder auf «Anmelden». Jetzt zeigt Keycloak die Login-Seite und fragt das Passwort ab.
+
+Warum ein privates Fenster? Cookies gelten für einen Host, nicht für einen Port. Der Keycloak des
+Buchs (Port 8180) hat ebenfalls einen Realm `eduplanner`. Beide Keycloaks setzen deshalb dasselbe
+Cookie `KEYCLOAK_IDENTITY` für `localhost`. Im selben Fenster überschreibt der eine Keycloak das
+Cookie des anderen.
 
 Der Knopf «Halber Logout» ist nur für diese Vorführung da. Er ignoriert den Header `X-Logout-Url`,
 wie viele Anwendungen. Das Cookie `KEYCLOAK_IDENTITY` bleibt deshalb im Browser.
