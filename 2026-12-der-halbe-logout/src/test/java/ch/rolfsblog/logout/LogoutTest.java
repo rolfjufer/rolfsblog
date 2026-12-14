@@ -24,6 +24,7 @@ import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -36,6 +37,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class LogoutTest {
 
     private static final String END_SESSION = KeycloakRegistration.REALM + "/protocol/openid-connect/logout?";
+
+    /** The value of {@code app.public-base-url} in {@code application.yml}. */
+    private static final String PUBLIC_BASE_URL = "http://localhost:8081";
 
     @Autowired
     MockMvc mockMvc;
@@ -57,7 +61,7 @@ class LogoutTest {
                         + "the next login would succeed without a password. Got: %s",
                         response.getHeader(KeycloakLogout.HEADER))
                 .startsWith(END_SESSION)
-                .contains("post_logout_redirect_uri=http://localhost/", "id_token_hint=" + LoggedIn.ID_TOKEN);
+                .contains("post_logout_redirect_uri=" + PUBLIC_BASE_URL + "/", "id_token_hint=" + LoggedIn.ID_TOKEN);
     }
 
     @Test
@@ -106,6 +110,46 @@ class LogoutTest {
         }
 
         assertThat(response.getRedirectedUrl()).isEqualTo("/");
+    }
+
+    @Test
+    void withoutEndSessionEndpointKeycloakLogoutRefusesToStart() {
+        // Trap 2, closed: the application does not start instead of logging out halfway.
+        for (Map<String, Object> metadata : List.<Map<String, Object>>of(
+                Map.of(), Map.of("end_session_endpoint", " "), Map.of("end_session_endpoint", 42))) {
+            ClientRegistration broken = ClientRegistration
+                    .withClientRegistration(registrations.findByRegistrationId("keycloak"))
+                    .providerConfigurationMetadata(metadata)
+                    .build();
+            assertThatThrownBy(() -> new KeycloakLogout(
+                    new InMemoryClientRegistrationRepository(broken), PUBLIC_BASE_URL))
+                    .as("end_session_endpoint in %s", metadata)
+                    .isInstanceOf(IllegalStateException.class)
+                    .hasMessageContaining("end_session_endpoint");
+        }
+    }
+
+    @Test
+    void aPublicBaseUrlWithTrailingSlashOrBlankRefusesToStart() {
+        // Keycloak compares the post_logout_redirect_uri exactly: ".../" + "/" would end with 400.
+        for (String baseUrl : new String[] {PUBLIC_BASE_URL + "/", "", " ", null}) {
+            assertThatThrownBy(() -> new KeycloakLogout(registrations, baseUrl))
+                    .as("app.public-base-url=%s", baseUrl)
+                    .isInstanceOf(IllegalStateException.class)
+                    .hasMessageContaining("app.public-base-url");
+        }
+    }
+
+    @Test
+    void withoutRegistrationKeycloakLogoutRefusesToStart() {
+        ClientRegistration other = ClientRegistration
+                .withClientRegistration(registrations.findByRegistrationId("keycloak"))
+                .registrationId("other")
+                .build();
+        assertThatThrownBy(() -> new KeycloakLogout(
+                new InMemoryClientRegistrationRepository(other), PUBLIC_BASE_URL))
+                .isInstanceOf(NullPointerException.class)
+                .hasMessageContaining("keycloak");
     }
 
     @Test

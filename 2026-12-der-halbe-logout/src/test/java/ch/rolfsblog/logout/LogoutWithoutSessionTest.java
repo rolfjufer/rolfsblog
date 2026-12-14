@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * the real server {@code 204}.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+// The return address is app.public-base-url from application.yml, not the address of this request.
 class LogoutWithoutSessionTest {
 
     @LocalServerPort
@@ -44,7 +45,7 @@ class LogoutWithoutSessionTest {
                 .isEqualTo(204);
         assertThat(response.headers().firstValue(KeycloakLogout.HEADER).orElseThrow())
                 .startsWith(KeycloakRegistration.REALM + "/protocol/openid-connect/logout?")
-                .contains("client_id=" + KeycloakRegistration.CLIENT_ID, "post_logout_redirect_uri=" + app + "/")
+                .contains("client_id=" + KeycloakRegistration.CLIENT_ID, "post_logout_redirect_uri=http://localhost:8081/")
                 .doesNotContain("id_token_hint");
     }
 }

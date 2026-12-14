@@ -44,6 +44,7 @@ class KeycloakLogoutIT {
     static void properties(DynamicPropertyRegistry registry) {
         registry.add("server.port", () -> PORT);
         registry.add("keycloak.realm", () -> keycloakUrl() + "/realms/eduplanner");
+        registry.add("app.public-base-url", () -> APP);
     }
 
     @Test

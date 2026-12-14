@@ -11,6 +11,13 @@ server:
 keycloak:
   realm: http://localhost:8080/realms/eduplanner
 
+# The return address after the logout at Keycloak. It must match the public address of the
+# application, without a trailing "/". Keycloak must list it with "/" as a valid post logout
+# redirect URI (keycloak/import/realm-eduplanner.json). Behind a reverse proxy, set the
+# public address here, for example with APP_PUBLIC_BASE_URL=https://kurse.example.com.
+app:
+  public-base-url: http://localhost:8081
+
 # Falle 4: after this time, the application asks for a new login at Keycloak.
 logout-demo:
   max-login-age: 5m

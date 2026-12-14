@@ -74,8 +74,8 @@ Keycloak ruft das BFF auf und beendet so die BFF-Session. Lade danach die Seite 
 | Was im LogoutFilter passiert | `SecurityConfig`, `addLogoutHandler` | `LogoutTest.logoutRemovesTheStoredTokens` |
 | Wenn die SSO-Session anderswo endet | `SecurityConfig`, `oidcLogout` | `KeycloakLogoutIT.backChannelLogout…` |
 | Falle 1: Logout per GET | `csrf.spa()` in `SecurityConfig` | `LogoutTest.aGetRequestDoesNotLogOut` |
-| Falle 2: Der stille Rückfall | `KeycloakRegistration` | `LogoutTest.withoutEndSessionEndpoint…` |
-| Falle 3: Die Rückkehradresse bei Keycloak | `keycloak/import/realm-eduplanner.json` | `ForwardedHeadersTest`, `KeycloakLogoutIT.keycloakRejects…` |
+| Falle 2: Der stille Rückfall | `KeycloakRegistration`, `KeycloakLogout` | `LogoutTest.withoutEndSessionEndpoint…` |
+| Falle 3: Die Rückkehradresse bei Keycloak | `keycloak/import/realm-eduplanner.json`, `application.yml` | `ForwardedHeadersTest`, `KeycloakLogoutIT.keycloakRejects…` |
 | Falle 4: Ein eigener Filter blockiert das Logout | `LoginAgeFilter` | `LoginAgeFilterTest` |
 
 ## Unterschiede zum Beitrag

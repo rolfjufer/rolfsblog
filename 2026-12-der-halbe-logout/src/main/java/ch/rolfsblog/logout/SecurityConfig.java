@@ -29,7 +29,8 @@ class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http, ClientRegistrationRepository registrations,
             OAuth2AuthorizedClientRepository authorizedClients,
-            @Value("${logout-demo.max-login-age:5m}") Duration maxLoginAge) throws Exception {
+            @Value("${logout-demo.max-login-age:5m}") Duration maxLoginAge,
+            @Value("${app.public-base-url}") String publicBaseUrl) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index.html", "/api/csrf", "/error").permitAll()
@@ -54,7 +55,7 @@ class SecurityConfig {
                                         "keycloak", authentication, request, response);
                             }
                         })
-                        .logoutSuccessHandler(new KeycloakLogout(registrations))
+                        .logoutSuccessHandler(new KeycloakLogout(registrations, publicBaseUrl))
                         .deleteCookies("JSESSIONID"))
                 // Keycloak calls the BFF from server to server when the SSO session ends elsewhere.
                 .oidcLogout(oidc -> oidc.backChannel(Customizer.withDefaults()));
