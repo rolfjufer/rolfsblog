@@ -131,3 +131,8 @@ $RECYCLE.BIN/
 
 # macOS custom folder icons
 Icon
+
+# ---------------------------------------------------------------------------
+# Blog drafts: post text, figures and preview stay local
+# ---------------------------------------------------------------------------
+/*/blog/
